@@ -165,7 +165,8 @@ PROIBIDO = {
 
 # A MESMA exceção do limpar-skills.py: o primeiro nome do autor do curso é a
 # vitrine da skill do Reels — só a palavra exata, só dentro daquela pasta.
-PERMITIDO = {"editor-de-reels-do-jhon": {"casa ou cliente": r"Jhon"}}
+PERMITIDO = {"editor-de-reels-do-jhon": {"casa ou cliente": r"Jhon"},
+             "mapa-blackbelt": {"casa ou cliente": r"Roque"}}
 
 
 def permitido(rel, tipo, trecho):

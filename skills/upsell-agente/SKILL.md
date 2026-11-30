@@ -3,6 +3,9 @@ name: upsell-agente
 description: Upsell-Agente — produz um vídeo de UPSELL DR pós-compra (nutra/saúde EUA) de ponta a ponta no padrão validado da casa (Upsell #1 MarcaB / MarcaG / MarcaE): apresentador(a) fotorrealista falando no Avatar IV com voz ElevenLabs ultrarrealista, 6–10 depoimentos UGC selfie no Avatar IV com controle de movimento, b-roll cena por cena da referência (orgânico do TikTok primeiro, IA onde faltar), frasco do produto em escala real (Nano Banana Pro + mockup), gráficos de oferta (card de preço, selo de garantia, tarjas de contato, botões ADD & CONTINUE / GET TRIPLE-DOSE, split café/almoço/jantar, mosaico de depoentes, CTA fixa, card final), legenda por frase em pílula, trilha + SFX discretos, montado no HyperFrames e renderizado em N versões de preço (A/B/C). Use SEMPRE que pedirem "faz o upsell", "Upsell-Agente", "novo upsell do [produto]", "upsell no padrão do MarcaB/MarcaG/MarcaE", "espelha esse upsell cena por cena", "troca de preço do upsell em 3 versões", ou mandarem copy de upsell (Doc com apresentador + depoimentos + preço A/B/C) com vídeo de referência. NÃO é para AD frio 9:16 (advalidado-weightloss / clone-ad-validado), nem VSL longa, nem só trocar o preço de um upsell já editado no Premiere (aí é edição pontual).
 ---
 
+<!-- editor-automatico:portao-de-credito -->
+> **No Editor Automático:** gerar imagem, vídeo, avatar ou voz que gasta crédito é feito **só pelas etapas do pipeline do app** (ferramenta `etapa_rodar` do MCP `editor`), que mostram o preço e esperam a aprovação do aluno. Os comandos de geração citados nesta skill (`higgsfield generate`, `heygen`, `mmx`) ficam bloqueados na Conversa — use-os só como referência de modelo, prompt e parâmetros. Preço e saldo: `motores_listar`.
+
 # Upsell-Agente
 
 Receita validada no **Upsell #1 MarcaE** (job `25. Joint Pain/MarcaE/OT/[221026][OT] NNN_XX [MarcaE] [Squad Offer]`,

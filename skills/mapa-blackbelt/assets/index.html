@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>mapa-blackbelt</title>
+<link rel="stylesheet" href="/_bb/lib/maplibre-gl.css"><script src="/_bb/lib/turf.min.js"></script><style>
+@font-face{font-family:Inter;src:url(/_bb/fontes/Inter.ttf);font-weight:100 900}@font-face{font-family:Fraunces;src:url(/_bb/fontes/Fraunces.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:#000;overflow:hidden}
+#palco{position:relative;overflow:hidden}#mapa,#sobre,#vin{position:absolute;inset:0}#sobre,#vin{pointer-events:none}
+#vin{background:radial-gradient(ellipse 78% 78% at 50% 48%,transparent 55%,rgba(0,0,0,calc(var(--vin)*1)) 100%)}
+#sobre>*{position:absolute;left:0;top:0;will-change:transform}
+.cidade{width:0;height:0;font:600 30px Inter;color:var(--tinta)}
+.cidade i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--tinta);border:3px solid var(--halo);transform:scale(var(--k,1));box-sizing:content-box;margin:-3px}
+.cidade span{position:absolute;white-space:nowrap;text-shadow:0 0 10px var(--halo),0 0 4px var(--halo),0 2px 6px var(--halo);line-height:1.1}
+.cidade small{display:block;font:500 20px Inter;opacity:.82}
+.cidade.direita span{left:20px;top:0;transform:translateY(-50%)}.cidade.esquerda span{right:20px;top:0;transform:translateY(-50%);text-align:right}
+.cidade.cima span{left:0;bottom:18px;transform:translateX(-50%);text-align:center}.cidade.baixo span{left:0;top:18px;transform:translateX(-50%);text-align:center}
+.cidade.destaque{font:700 42px Fraunces}.cidade.destaque i{background:var(--acento)}
+.regiao{font:600 34px Fraunces;text-transform:uppercase;white-space:nowrap;color:var(--tinta);text-shadow:0 0 14px var(--halo),0 0 6px var(--halo);text-indent:.35em}
+.icone{width:var(--t);height:var(--t);filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}.icone svg{width:100%;height:100%;display:block;overflow:visible}
+.km{font:700 28px Inter;font-variant-numeric:tabular-nums;color:var(--tinta);white-space:nowrap;text-shadow:0 0 10px var(--halo),0 2px 6px var(--halo)}
+.pulso{width:170px;height:170px}.pulso i{position:absolute;inset:0;border-radius:50%;border:5px solid var(--acento)}
+.data{position:absolute;left:80px;top:70px;font:600 40px Fraunces;color:var(--tinta);text-shadow:0 0 14px var(--halo),0 0 5px var(--halo);border-left:6px solid var(--acento);padding:4px 0 6px 20px}
+.barra{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;gap:14px;align-items:center;padding:0 18px;background:#111;color:#fff;font:14px Inter}.barra input{flex:1}.barra button{width:40px;height:32px}
+</style></head><body><div id="palco"><div id="mapa"></div><div id="vin"></div><div id="sobre"></div></div>
+<script type="module">import('/_bb/mapa.js').catch(e=>{window.__erro=String(e&&e.message||e);document.body.insertAdjacentHTML('beforeend','<pre style="position:fixed;top:0;left:0;background:#600;color:#fff;padding:20px;font-size:20px">'+window.__erro+'</pre>')})</script></body></html>

@@ -2,7 +2,7 @@
 
 Consolidado do MarcaE NNN_XX (22–23/10/2026) e do Upsell #1 MarcaK (29–31/10/2026, 7 versões A–G aprovadas pelo usuário).
 Vale para toda demanda de upsell do copywriter **copy de referência** (sufixo `_DA`). Complementa `LICOES.md` (MarcaE) e
-`ESTILO_UPSELL.md`. Projeto de referência vivo: `<pasta de trabalho>/_SAMURAI/MarcaK-up1/` (`edicao/build.py`,
+`ESTILO_UPSELL.md`. Projeto de referência vivo: `<pasta de trabalho>/_SAMURAI/_controle/referencias/MarcaK-up1-base/` (projeto inteiro no Drive: `01. Male Enhancement/MarcaK/OT/[291026][OT] Upsell #1 [MarcaK] [Squad Offer]/1 Projeto/MarcaK-up1/`) (`edicao/build.py`,
 `scripts/build_versoes.sh`, `scripts/render_final.sh`, `ledger.md`).
 
 ## Como o copy briefa

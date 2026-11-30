@@ -1,0 +1,13 @@
+{
+  "duracao": 12, "fps": 30, "largura": 1920, "altura": 1080,
+  "estilo": "cronicas", "projecao": "globo",
+  "relevo": { "exagero": 1.6, "zoomMax": 7 },
+  "camera": [
+    { "t": 0, "centro": [140, 30], "zoom": 2.2, "pitch": 0, "deriva": { "lon": 1.2 } },
+    { "t": 2, "modo": "flyTo", "dur": 6, "centro": [-177.4, 27], "zoom": 4.2, "pitch": 35, "bearing": 10, "deriva": { "bearing": 0.6 } }
+  ],
+  "rotas": [ { "tipo": "arco", "pontos": [[132.5, 33.9], [-177.4, 28.2]], "cor": "#ff4b3a", "entra": 1.5, "dur": 6, "icone": "navio", "km": true, "fica": true },
+             { "tipo": "arco", "pontos": [[-157.9, 21.3], [-177.4, 29.5]], "cor": "#4da3ff", "entra": 5, "dur": 4, "icone": "navio", "fica": true } ],
+  "cidades": [ { "nome": "Midway", "lonlat": [-177.37, 28.2], "entra": 6, "lado": "baixo", "destaque": true }, { "nome": "Honolulu", "entra": 5, "lado": "baixo" } ],
+  "datas": [ { "t": 0.3, "texto": "Exemplo: globo" } ]
+}

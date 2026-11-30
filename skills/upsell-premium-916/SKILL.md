@@ -3,6 +3,9 @@ name: upsell-premium-916
 description: Edita um UPSELL DR 9:16 (vídeo pós-compra de nutra/saúde EUA, médico/especialista falando 8–10 min) no padrão premium aprovado pelo usuário no Upsell #2 MarcaK→MarcaN (NNN_XX, 28/10/2026) — avatar do especialista conduzindo, letterings de impacto sobre 3D anatômico que exemplifica a fala, cards/números em palco azul de marca com o especialista desfocado atrás, b-roll realista de dor e de produto, produto entrando quando o nome é falado, CTA pílula laranja + seta redonda + selo de garantia validado, motion blur em câmera 3D, light leak nas entradas, legenda pop. Use SEMPRE que pedirem "upsell 2", "edita esse upsell", "mesmo padrão do upsell do MarcaK/MarcaN", "upsell vertical premium", ou mandarem copy de upsell com expert falando para vídeo 9:16. Roda junto com a skill upsell-agente (pipeline de voz, avatar e mídia) e o agente IA Creator (Samurai) para storyboard e assets. NÃO é para upsell 4:3 com 3 preços e depoentes no estilo MarcaB (esse é a upsell-agente pura).
 ---
 
+<!-- editor-automatico:portao-de-credito -->
+> **No Editor Automático:** gerar imagem, vídeo, avatar ou voz que gasta crédito é feito **só pelas etapas do pipeline do app** (ferramenta `etapa_rodar` do MCP `editor`), que mostram o preço e esperam a aprovação do aluno. Os comandos de geração citados nesta skill (`higgsfield generate`, `heygen`, `mmx`) ficam bloqueados na Conversa — use-os só como referência de modelo, prompt e parâmetros. Preço e saldo: `motores_listar`.
+
 # Upsell premium 9:16
 
 Padrão aprovado no **NNN_XX (MarcaK → MarcaN)**, depois de três rodadas de correção do usuário em 28/10/2026.
@@ -79,7 +82,7 @@ Os builds de jobs reais não acompanham o app: escreva o seu com a skill `hyperf
 - Upsell 4:3 com espelho cena a cena: dá para extrair o mapa exato da referência importando o build da referência e chamando `achar()` em cada BROLL (`ref/mapa_ref_bruto.tsv`).
 - Reuso 9:16 → 4:3: recortar 1080×810 na altura do rosto (`cy` por clipe) e ampliar 1,33×. Casal em pé precisa de `cy` ≈ 0,27–0,32, senão corta a cabeça.
 - Legenda por frase (padrão MarcaB/MarcaE) + psicologia das cores: tingir só as palavras-chave (verde ganho / vermelho dor), com uma lista NEUTRA para negações ("not 100% satisfied", "no worrying", "didn't have to stop halfway") e prioridade da frase mais longa ("wasn't firm enough" vermelho vence "firm" verde).
-- **Lettering atrás do avatar (30/10):** máscara de pessoa com o Vision da Apple (`scripts/mascara_pessoa.swift` do job MarcaK-up1, sem código externo) → recorte VP9 com alpha (`recorte_susan.py`) dentro do `#cam-in`, com o lettering entre o vídeo e o recorte. Usar coluna empilhada ao lado da cabeça (Archivo Narrow), opaca, sem encostar no cabelo. RVM pelo torch.hub é bloqueado pelo modo auto.
+- **Lettering atrás do avatar (30/10):** máscara de pessoa com o Vision da Apple (`~/.claude/skills/upsell-premium-916/scripts/MarcaK/mascara_pessoa.swift`, sem código externo) → recorte VP9 com alpha (`~/.claude/skills/upsell-premium-916/scripts/MarcaK/recorte_susan.py`) dentro do `#cam-in`, com o lettering entre o vídeo e o recorte. Usar coluna empilhada ao lado da cabeça (Archivo Narrow), opaca, sem encostar no cabelo. RVM pelo torch.hub é bloqueado pelo modo auto.
 
 ## Rodada 30/10 (NNN_XX MarcaG → MarcaM)
 - **Nunca rodar dois builds ao mesmo tempo:** o que terminar por último sobrescreve o index.html com o storyboard antigo.

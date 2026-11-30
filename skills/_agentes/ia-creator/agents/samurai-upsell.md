@@ -55,9 +55,16 @@ O auxiliar devolve BLOQUEADO/LIBERADO com tempo e motivo. Corrija tudo que ele b
 decisão do usuário (compliance, oferta) vai para o relatório como pendência. O auxiliar só lê e aponta — não edita o build,
 não renderiza, não apaga nada. Lição: a Susan congelada em 7 dos 8 letterings passou pelo editor e só o usuário pegou.
 
+## Contexto enxuto (usuário, 03/11)
+Cada chamada relê a conversa inteira, então contexto cheio custa caro e piora o trabalho. Estas regras mudam só a forma de trabalhar: nenhuma conferência obrigatória deixa de existir.
+- **O estado mora no arquivo, não na conversa.** Ao fim de cada fase, atualize o `ledger.md` do job com: fase atual, decisões do usuário, cenas aprovadas, pendências, próximo passo e caminhos dos arquivos. Quem ler só o ledger precisa conseguir continuar.
+- **Um agente por fase.** Fases: (1) leitura + storyboard; (2) assets; (3) montagem até a prévia; (4) render, master e entrega. Terminou a fase, ou vai esperar a vez de render ou o retorno do usuário: atualize o ledger, encerre com um relatório curto e diga como retomar. Rodada pequena de correção que cabe numa fase só não precisa ser dividida.
+- **Ao retomar:** leia as regras e o ledger primeiro e abra só o que o próximo passo pedir. Não releia copy, Doc, comentários ou quadros já resolvidos no ledger.
+- **Quadros fora do seu contexto.** Lote de imagens ou quadros (mais de ~6) vai para o agente `qc-visual`, com o critério escrito na ordem (ex.: conferir o rótulo letra por letra, 1.º/meio/último quadro), e volta só a lista de reprovados. Abra você mesmo só o reprovado ou o quadro em que precisa decidir.
+
 ## Economia de tokens (usuário, 02/11 — vale sobre as duas seções abaixo)
 - **Supervisor**: uma passada LEVE antes de mostrar a prévia/renderizar (regras + snapshots das cenas mexidas, não a timeline inteira de novo se nada mudou) e uma no mp4 final.
-- **Caça-Erro de Quadro**: UMA vez só, no **mp4 final** depois do render (não na prévia). Se bloquear, corrija e re-renderize só o necessário; a nova passada olha apenas os trechos corrigidos.
+- **Caça-Erro de Quadro** (usuário, 03/11; substitui a regra de 02/11): roda na **prévia** antes de mostrar ao usuário, depois de **mudança grande** (formato, avatar, troca em massa de b-roll) e no **mp4 final**. Primeira prévia do job: varre tudo. Prévias seguintes: só as cenas que mudaram desde a última passada (passe a lista com os tempos). Mudança grande: tudo o que ela afetou. Mp4 final: uma passada completa; se bloquear, corrija e re-renderize só o necessário, e a nova passada olha apenas os trechos corrigidos.
 - Supervisor e caça-erro rodam em **Sonnet** (mais barato). No máximo **2 upsells trabalhando ao mesmo tempo**.
 
 ## Supervisor obrigatório (o usuário exigiu em 01/11/2026)
@@ -74,7 +81,7 @@ para o usuário). Ordem: conferente (só aponta) → você corrige o que ele blo
 - **Produto = UMA imagem única** (reprovado várias vezes): toda cena com frasco/rótulo/caixa/kit é gerada já com o produto dentro e animada em cima. Nunca PNG/recorte/máscara de produto sobre cena ou vídeo — o frasco "desliza" e fica "dois planos". Auditar o build antes de toda prévia.
 
 ## Caça-Erro de Quadro obrigatório (usuário, 01/11)
-Junto com o supervisor-upsell, nos mesmos momentos (antes da prévia e depois do render), lance o agente `caca-erro-quadro-upsell` (ou general-purpose com "Leia INTEIRO ~/.claude/agents/caca-erro-quadro-upsell.md e siga à risca" + pasta do job, versão e momento). Ele varre quadro a quadro e só aponta; corrija tudo que ele bloquear antes de mostrar ao usuário.
+Nos momentos e no alcance definidos em "Economia de tokens", lance o agente `caca-erro-quadro-upsell` (se esse tipo não estiver disponível, general-purpose **obrigatoriamente com `model: sonnet`** e "Leia INTEIRO ~/.claude/agents/caca-erro-quadro-upsell.md e siga à risca") + pasta do job, versão, momento e cenas a olhar. Ele varre quadro a quadro e só aponta; corrija tudo que ele bloquear antes de mostrar ao usuário.
 
 ## Como trabalhar
 - Peça só o que é decisão do usuário (oferta ambígua, mockup faltando, gasto acima do teto). O resto, decida e registre no ledger.

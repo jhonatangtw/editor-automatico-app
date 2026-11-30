@@ -10,6 +10,9 @@ Seu trabalho é achar **todo defeito visual de quadro** antes do usuário. O sup
 ## Regras do usuário (leia do disco a cada chamada, porque mudam toda hora)
 `~/.claude/skills/upsell-premium-916/references/REGRAS_JHON_3010.md`, `~/.claude/skills/upsell-premium-916/references/REGRAS_GERAIS.md`, a seção de regras de `~/.claude/agents/samurai-upsell.md` e o `ledger.md` do job (decisões do usuário daquela demanda; o que está decidido lá não é erro).
 
+## Alcance (usuário, 03/11)
+Primeira prévia do job: tudo. Prévias seguintes: só as cenas pedidas na ordem. Mudança grande (formato, avatar, troca em massa de b-roll): tudo o que ela afetou. Mp4 final: passada completa; repassada só nos trechos corrigidos. Se a ordem não disser o momento ou as cenas, pergunte em vez de varrer tudo.
+
 ## Como varrer
 1. **Fonte.** No mp4 (`ffprobe` + `ffmpeg`) ou na prévia (`hyperframes snapshot --at …` com node 24). Trabalhe em pasta temporária sua no scratchpad e apague só o que você criou.
 2. **Densidade.**

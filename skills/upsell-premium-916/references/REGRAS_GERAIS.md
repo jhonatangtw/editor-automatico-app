@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 1d3630f8-da34-4dbd-ba25-a12d6f7c1db9
-  modified: 2026-11-01T19:55:47.848Z
+  modified: 2026-11-04T02:42:38.609Z
 ---
 
 Regras que o usuário consolidou em 30/10/2026 depois das revisões do Upsell #1 MarcaK. Valem para TODO upsell.
@@ -68,6 +68,6 @@ Regras que o usuário consolidou em 30/10/2026 depois das revisões do Upsell #1
 - **Supervisor-Upsell obrigatório (01/11/2026, usuário):** todo upsell passa pelo agente `supervisor-upsell` (~/.claude/agents/supervisor-upsell.md) antes da prévia, antes do render e nos mp4. Ele lê todas as regras na versão mais nova, corrige no build o que não custa dinheiro e devolve só geração paga e decisões do usuário. Regra nova de upsell → gravar no REGRAS_JHON_3010.md, que é de onde ele lê.
 
 
-**Economia de tokens (usuário, 02/11):** supervisor e caça-erro em Sonnet; caça-erro só uma vez, no mp4 final (repassada só nos trechos corrigidos); supervisor leve antes do render + no mp4; no máximo 2 upsells trabalhando ao mesmo tempo; mensagens ao Controle curtas e só para vez/fim/entrega.
+**Economia de tokens (usuário, 02/11):** supervisor e caça-erro em Sonnet; caça-erro (atualizado 03/11) na prévia, depois de mudança grande e no mp4 final: da 2.ª prévia em diante só as cenas que mudaram, repassada no mp4 só nos trechos corrigidos; supervisor leve antes do render + no mp4; no máximo 2 upsells trabalhando ao mesmo tempo; mensagens ao Controle curtas e só para vez/fim/entrega.
 
 **Regras de 03/11 (rodada NNN_XX MarcaD), 21 itens** — consolidadas em `upsell-premium-916/references/REGRAS_JHON_3010.md`, seção "03/11/2026". Resumo: gotas direto na boca; frasco junto ao expert ~25–30%; expert num ambiente só, com câmera parada e corte A/B; card do gift junto do expert desde t=0; edição humana (corte seco + L/J-cut + light leak suave, sem zoom/whip/órbita); IA ≤3 s com grão; pessoas = orgânico primeiro com rosto liberado (meta 70%), 3D pode ser IA; YouTube/TikTok/casos clínicos e cenas fortes liberados, com blur em logo e paciente; nunca cortar com zoom na troca de proporção (outpaint/gerar nativo); vertical em pillarbox com blur; nada de texto sobre rosto; headline ≤60%; lettering sóbrio; citações uma por vez; legenda sem palavra solta; SFX real antes do render; verificador visual na prévia antes de mostrar.

@@ -107,7 +107,7 @@ Aplicar em todo upsell, junto com PADRAO.md e REPROVADO.md.
 
 **Produto**
 1. **Gotas direto na boca.** O conta-gotas pinga embaixo da língua ou direto na boca. Pingar em copo d'água ou em bebida é reprovado.
-2. **Frasco junto ao expert.** Quando o nome do produto é falado, o selo do frasco ocupa ~25–30% da altura do quadro, com rótulo oficial legível. Fica no espaço livre ao lado do expert, nunca sobre o rosto. Se precisar do nome, usar chip escuro embaixo do frasco; nada de pílula colorida ilegível.
+2. **Frasco junto ao expert.** Quando o nome do produto é falado, o frasco fica APOIADO NA MESA do cenário, com sombra de contato e luz casada, rótulo oficial legível, acompanhando o corte do plano. Nunca flutuando no ar nem parecendo PNG colado (usuário reprovou em 03/11, 6:56 do NNN_XX), e sem cobrir rosto ou mãos. Sem pílula nem chip embaixo. Se não ficar real, cortar para um plano do frasco na mesa.
 3. **Cenas de uso do NOSSO produto continuam em IA:** gotas na boca, frasco na mesa, kit, celulares e caixas, porque o rótulo precisa ser o oficial. Conferir o rótulo no 1º quadro, no do meio e no último, inclusive no meio das continuações, porque o gerador reescreve o rótulo. Reprovar frasco deformando, duplicando, flutuando, deitado, fora da régua ou do produto errado para a fala.
 
 **Expert**
@@ -136,4 +136,4 @@ Aplicar em todo upsell, junto com PADRAO.md e REPROVADO.md.
 
 **Som e conferência**
 20. **Etapa de SFX antes do render** (skill real-sfx, sons reais; conferir com earshot): whoosh suave nas passagens de luz, hits leves nos números, foley nos b-rolls, ambiência baixa nas falas do expert, riser + hit na abertura e no preço. SFX sempre abaixo da voz; master em −16 LUFS.
-21. **Verificador visual independente** (caca-erro-quadro-upsell) roda na PRÉVIA antes de mostrar ao usuário, depois de qualquer mudança grande (formato, avatar, troca em massa de b-roll), e depois de novo no mp4 final. Só mostrar a prévia depois de LIBERADO.
+21. **Verificador visual independente** (caca-erro-quadro-upsell) roda na PRÉVIA antes de mostrar ao usuário, depois de qualquer mudança grande (formato, avatar, troca em massa de b-roll), e depois de novo no mp4 final. Só mostrar a prévia depois de LIBERADO. Sempre em Sonnet. Da segunda prévia em diante, olha só as cenas que mudaram; a repassada no mp4 olha só os trechos corrigidos (usuário, 03/11).

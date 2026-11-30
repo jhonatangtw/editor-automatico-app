@@ -38,6 +38,8 @@ SKILLS="
   pixar3d storyboard-viral-3d omni-flash-reverse video-to-flow
   clone-ad-validado plataforma-ia-higgsfield boas-praticas-black-belt
   conferir-ads-por-frame real-sfx earshot real-sound
+  depoimentos-blackbelt clipe-musical-pixar3d motion-premium bbkatana
+  mapa-blackbelt
 "
 
 # Agentes (agentes/<id>/agente.json): as skills EXCLUSIVAS de cada um entram no

@@ -1,0 +1,28 @@
+{
+  "duracao": 14,
+  "fps": 30,
+  "largura": 1920,
+  "altura": 1080,
+  "estilo": "cronicas",
+  "projecao": "mercator",
+  "relevo": { "exagero": 1.8, "zoomMax": 8 },
+  "camadas": { "paises": true, "rios": true, "lagos": true, "costa": true },
+  "camera": [
+    { "t": 0, "centro": [15, 46], "zoom": 3.4, "pitch": 0, "bearing": 0, "deriva": { "zoom": 0.03 } },
+    { "t": 1.5, "modo": "flyTo", "dur": 4.5, "centro": [10.2, 45.6], "zoom": 6.5, "pitch": 58, "bearing": -14, "deriva": { "bearing": 0.8, "zoom": 0.01 } },
+    { "t": 10, "modo": "easeTo", "dur": 3, "centro": [12.2, 43.4], "zoom": 6.1, "pitch": 45, "bearing": 6, "deriva": { "bearing": 0.5 } }
+  ],
+  "areas": [ { "paises": ["ITA"], "cor": "#ff9a4d", "opacidade": 0.22, "entra": 2, "sai": 6 } ],
+  "rotas": [
+    { "pontos": [[5.37, 43.3], [5.72, 45.19], [6.9, 45.25], [7.68, 45.07], [9.19, 45.46]], "cor": "#ffd27a", "entra": 5, "dur": 4, "icone": "seta", "km": true, "previa": true }
+  ],
+  "setas": [ { "pontos": [[9.2, 45.1], [10.8, 44.3], [12.1, 43.2], [12.45, 42.1]], "cor": "#ff4b3a", "entra": 9.6, "dur": 2.6, "largura": 48 } ],
+  "cidades": [
+    { "nome": "Marseille", "rotulo": "Marselha", "entra": 4.6, "lado": "baixo" },
+    { "nome": "Milan", "rotulo": "Milão", "entra": 8.6, "lado": "baixo" },
+    { "nome": "Rome", "rotulo": "Roma", "entra": 10.8, "lado": "direita", "destaque": true }
+  ],
+  "rotulos": [ { "texto": "Alpes", "lonlat": [9.6, 46.6], "entra": 5.2, "sai": 9.5, "tamanho": 40 } ],
+  "pulsos": [ { "nome": "Rome", "entra": 12 } ],
+  "datas": [ { "t": 0.4, "texto": "Exemplo" }, { "t": 9.6, "texto": "Segunda etapa" } ]
+}

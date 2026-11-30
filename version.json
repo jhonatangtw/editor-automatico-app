@@ -1,6 +1,6 @@
 {
- "version": "0.26.2",
- "notes": "Novo: instalar o painel de legendas por um botão.\n\n• Na aba Ambiente, o cartão do plugin mostra se o painel Tools PRO Legendas está no seu Premiere. Se não estiver, clique em Instalar painel de legendas, depois feche e abra o Premiere e vá em Janela > Plug-ins UXP > Tools PRO Legendas.\n• Se não der para instalar, o app explica o motivo (Premiere anterior à 25.6, plugin desatualizado ou recusa do instalador da Adobe).",
+ "version": "0.26.3",
+ "notes": "Novo: 5 skills no Claude do app.\n\n• Depoimentos - Blackbelt: criativos de depoimento (avatar falando em casa, com o frasco na escala certa), da copy ao vídeo com lipsync e voz americana sob medida.\n• Clipe musical Pixar 3D: transforma uma música-história em clipe 9:16, plano a plano, com legenda na batida.\n• Motion Premium: 7 estilos de motion por código (lançamento 3D, SaaS, Reels de vidro, documentário e sound design).\n• Katana: vídeo de lançamento de app ou produto com tipografia gigante, telas em 3D e locução sincronizada.\n• Mapa Blackbelt: mapas animados com relevo 3D e rotas, prontos para entrar no vídeo.\n\nGerar imagem, vídeo ou voz que gasta crédito continua passando pelas etapas do app, que mostram o preço antes.",
  "repo": "jhonatangtw/editor-automatico-app",
  "asset_mac": "EditorAutomatico.dmg",
  "asset_win": "EditorAutomatico-Instalador.exe",

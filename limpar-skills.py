@@ -65,6 +65,30 @@ TIRAR = [
     "upsell-premium-916/templates/kit/sfx",
     # só fala com o HWStudio da empresa, que o aluno não tem
     "upsell-premium-916/scripts/hws.py",
+    # SFX do bbkatana saem do acervo do autor e de packs licenciados: o aluno usa
+    # os dele (ou o real-sfx). A referência é o build de um produto da casa.
+    "bbkatana/assets/sfx",
+    "bbkatana/referencia",
+    # fonte da Apple renomeada (todos os direitos reservados): não redistribui
+    "clipe-musical-pixar3d/scripts/legenda/fontes/LegendaSF-Bold.ttf",
+    # o registro do job em que a skill nasceu (prompts e vozes de cliente)
+    "depoimentos-blackbelt/referencias",
+    # roteiros, fichas e builds dos clipes musicais de cliente (letra = copy de
+    # cliente) e as versões antigas da skill
+    "clipe-musical-pixar3d/_old",
+    "clipe-musical-pixar3d/referencias/ficha_exemplo_carol.md",
+    "clipe-musical-pixar3d/referencias/ficha_exemplo_frank.md",
+    "clipe-musical-pixar3d/referencias/storyboard_src_exemplo_carol.py",
+    "clipe-musical-pixar3d/referencias/video_prompts_exemplo_frank.py",
+    "clipe-musical-pixar3d/referencias/render_exemplo_carol.py",
+    "clipe-musical-pixar3d/referencias/render_v2_exemplo.py",
+    "clipe-musical-pixar3d/referencias/build_prompts_exemplo_frank.py",
+    # só fala com o HWStudio da empresa, que o aluno não tem
+    "clipe-musical-pixar3d/scripts/lote_seedance.py",
+    # scripts de um job de cliente (frasco oficial do produto)
+    "upsell-premium-916/scripts/erevanton",
+    # cache de medições que lista os arquivos do Baú
+    "real-sfx/ambience_steady.json",
 ]
 
 # ---------------------------------------------------------------- 2. trocas
@@ -198,10 +222,70 @@ TROCAS = [
      re.M | re.S),
     ("*", r'docs\.google\.com/document/d/<ID>', '<link do documento>', 0),
 
+    # --- skills de 30/11 (depoimentos, clipe musical, motion premium, katana, mapa)
+    ("depoimentos-blackbelt/SKILL.md", r'Referência: job \*\*[^\n]*\n[^\n]*\nPrompts aprovados:[^\n]*\n',
+     'Guarde num `referencias/` seu os prompts e as descrições de voz do primeiro job aprovado: viram o molde dos próximos.\n', 0),
+    ("depoimentos-blackbelt/SKILL.md", r' \(`LABEL` em `prompts_v4_517BM\.py`\)', '', 0),
+    ("depoimentos-blackbelt/SKILL.md", r'`set -a; source ELEVENLABS_API_KEY \(variável de ambiente\); set \+a`, depois `ELEVENLABS_API_KEY`',
+     '`ELEVENLABS_API_KEY` (a mesma chave da aba Contas do Editor Automático)', 0),
+    ("*", r'set -a; source ELEVENLABS_API_KEY \(variável de ambiente\); set \+a',
+     'defina ELEVENLABS_API_KEY (a chave da aba Contas do Editor Automático)', 0),
+    ("bbkatana/scripts/gerar_voz.py", r'cfg\.get\("voz_id", "[A-Za-z0-9]{20}"\)',
+     'cfg.get("voz_id") or sys.exit("Ponha o id da sua voz do ElevenLabs em katana.json (voz_id).")', 0),
+    ("depoimentos-blackbelt/SKILL.md", r'o ElevenLabs pessoal do Jhon', 'o ElevenLabs (conta própria)', 0),
+    ("depoimentos-blackbelt/SKILL.md", r'HWStudio da empresa', 'gerador de vídeo que você usa (HWStudio, fal ou HeyGen)', 0),
+    ("clipe-musical-pixar3d/SKILL.md", r'\n## Jobs de referência\n(?:- [^\n]*\n?)*', '\n', 0),
+    ("clipe-musical-pixar3d/SKILL.md", r'Modelos: `referencias/ficha_exemplo_carol\.md` \(o mais completo\) e `ficha_exemplo_frank\.md`\.',
+     'Modelo: a ficha do seu último clipe aprovado.', 0),
+    ("clipe-musical-pixar3d/SKILL.md", r' \(modelo: `referencias/storyboard_src_exemplo_carol\.py`\)', '', 0),
+    ("clipe-musical-pixar3d/SKILL.md", r' \(escrito à mão: `referencias/video_prompts_exemplo_frank\.py`\)', ' (escrito à mão)', 0),
+    ("clipe-musical-pixar3d/SKILL.md", r'; exemplos preenchidos em `referencias/render_exemplo_carol\.py` e `render_v2_exemplo\.py`', '', 0),
+    ("clipe-musical-pixar3d/SKILL.md", r'Gere em lote com `python3 lote_seedance\.py [^`]*`[^\n]*',
+     'Gere em lote no seu gerador (HWStudio, Higgsfield ou fal), uma key por plano, e baixe para `quadros/`.', 0),
+    ("clipe-musical-pixar3d/scripts/legenda/gera_ass.py", r'^f=ImageFont\.truetype\("fontes/LegendaSF-Bold\.ttf",FS_EM\)',
+     lambda m: ('# fonte: LEGENDA_FONTE (arquivo .ttf) e LEGENDA_FAMILIA (nome), senão a 1ª que existir\n'
+                'FONTE=os.environ.get("LEGENDA_FONTE") or next((x for x in ("fontes/LegendaSF-Bold.ttf",\n'
+                '    "/System/Library/Fonts/Supplemental/Arial Bold.ttf","/Library/Fonts/Arial Bold.ttf",\n'
+                '    "C:/Windows/Fonts/arialbd.ttf") if os.path.exists(x)),"fontes/LegendaSF-Bold.ttf")\n'
+                'FAM=os.environ.get("LEGENDA_FAMILIA") or ("Legenda SF" if "LegendaSF" in FONTE else "Arial")\n'
+                'f=ImageFont.truetype(FONTE,FS_EM)'), re.M),
+    ("clipe-musical-pixar3d/scripts/legenda/gera_ass.py", r't=TTFont\("fontes/LegendaSF-Bold\.ttf"\)', 't=TTFont(FONTE)', 0),
+    ("clipe-musical-pixar3d/scripts/legenda/gera_ass.py", r'^(Style: [AS]),Legenda SF,', r'\1,{FAM},', re.M),
+    ("clipe-musical-pixar3d/SKILL.md", r'\(copiar para a pasta do job, com `fontes/`\)',
+     '(copiar para a pasta do job; a fonte vem de LEGENDA_FONTE/LEGENDA_FAMILIA ou cai na Arial Bold)', 0),
+    ("motion-premium/SKILL.md", r'`/Users/[^`]*/catalogo\.json`', '`catalogo.json` do app Motion Premium', 0),
+    ("motion-premium/SKILL.md", r'Galeria com prévia, formulário e botões de copiar:[^\n]*\n', '', 0),
+    ("bbkatana/", r'"voz_id": "[A-Za-z0-9]{20}"', '"voz_id": ""', 0),
+    ("bbkatana/", r'"musica": "~/Documents/[^"]*"', '"musica": ""', 0),
+    ("bbkatana/", r'"musica_offset": [0-9.]+', '"musica_offset": 0', 0),
+    ("bbkatana/scripts/init.sh", r'^cp "\$SK"/assets/sfx/\* "\$P/hyperframes/assets/sfx/"$',
+     '[ -d "$SK/assets/sfx" ] && cp "$SK"/assets/sfx/* "$P/hyperframes/assets/sfx/"   # SFX: use os seus (ou o real-sfx)', re.M),
+    ("bbkatana/SKILL.md", r'voz Jhon 3 `[A-Za-z0-9]{20}`', 'sua voz clonada (id em `katana.json`)', 0),
+    ("bbkatana/SKILL.md", r'\(padrão: Jhon 3 clonada\)', '(padrão: a sua voz clonada no ElevenLabs)', 0),
+    ("bbkatana/SKILL.md", r'`~/Documents/01_Producao/Demanda Outubro/Video Institucional - HW Chat/[^`]*`', 'o seu primeiro vídeo aprovado nesse estilo', 0),
+    *[(pasta, pad, troca, 0) for pasta in ("depoimentos-blackbelt/", "clipe-musical-pixar3d/", "motion-premium/",
+                                            "bbkatana/", "mapa-blackbelt/")
+      for pad, troca in (
+        (r'\*\*HWStudio da empresa\*\*', '**seu gerador de IA** (pelas etapas do app)'),
+        (r'gerador de vídeo que você usa \(HWStudio, fal ou HeyGen\)', 'seu gerador de IA'),
+        (r'HWStudio da empresa', 'seu gerador de IA'),
+        (r'\b517BM_', '<job>_'),
+        (r' no padrão aprovado nos Remebren "Is That You" \(Frank\) e "Who Is That Girl" \(Carol\)', ' no padrão aprovado da casa'),
+        (r' \(formato Remebren\)', ''),
+        (r'"mesmo formato do Is That You", ', ''),
+        (r'[Rr]eme[Bb]ren', 'Produto'),
+        (r'Who ?Is ?That ?Girl', 'Musica2'), (r'Is That You', 'Musica1'),
+        (r'- Reels do próprio Jhon:[^\n]*\n', ''),
+      )],
+    *[(pasta, pad, troca, 0) for pasta in ("clipe-musical-pixar3d/",)
+      for pad, troca in ((r'\b(d|n|a|pel)o Jonas\b', r'\1o copywriter'), (r'\bJonas\b', 'copywriter'))],
+
     # --- agente IA Creator (samurai e as exclusivas dele): o dono dos gates
     #     e das escolhas era o autor; no aluno, é o próprio aluno. Regras com
     #     pasta terminada em "/" valem para tudo dentro dela.
-    *[(pasta, pad, troca, 0) for pasta in ("samurai/", "upsell-agente/", "upsell-premium-916/", "editor-senior-dr/", "_agentes/")
+    *[(pasta, pad, troca, 0) for pasta in ("samurai/", "upsell-agente/", "upsell-premium-916/", "editor-senior-dr/", "_agentes/",
+                                                  "depoimentos-blackbelt/", "clipe-musical-pixar3d/", "motion-premium/",
+                                                  "bbkatana/", "mapa-blackbelt/")
       for pad, troca in (
         (r'`~/Library/CloudStorage/[^`]*`', '`<pasta do Drive da equipe>`'),
         (r'`~/\.claude/projects/[^`]*`', '`a memória do Claude`'),
@@ -242,7 +326,7 @@ PADROES = {
     "casa ou cliente": re.compile(
         r"\bJhon\b|Jhonatan|jhonatangtw" + ("|" + PRIVADAS["auditoria"] if PRIVADAS["auditoria"] else "")),
     # ID de voz da ElevenLabs (20 caracteres alfanuméricos) colado numa linha que fala de voz
-    "id de voz": re.compile(r"(?i)voi(?:ce|z)[^\n]{0,60}\b[A-Za-z0-9]{20}\b"),
+    "id de voz": re.compile(r"(?i)vo(?:ice|z)[^\n]{0,60}\b[A-Za-z0-9]{20}\b"),
 }
 PULAR = {".venv", "node_modules", ".git", "runs", "__pycache__"}
 
@@ -253,6 +337,8 @@ PULAR = {".venv", "node_modules", ".git", "runs", "__pycache__"}
 # O teste testes/test_skills.py tem a MESMA lista.
 PERMITIDO = {
     "editor-de-reels-do-jhon": {"casa ou cliente": re.compile(r"Jhon")},
+    # nome de cidade da Natural Earth ("Presidencia Roque Saenz Pena"), não pessoa
+    "mapa-blackbelt": {"casa ou cliente": re.compile(r"Roque")},
 }
 
 
@@ -328,7 +414,7 @@ def limpar(raiz):
 # Conversa bloqueia esses comandos. O aviso no topo diz o caminho certo.
 
 PAGO = re.compile(r"higgsfield generate|generate create|heygen (video|asset|avatar)|\bmmx \w|"
-                  r"Higgsfield MCP|tools do Higgsfield")
+                  r"Higgsfield MCP|tools do Higgsfield|hwstudio_gerar|preparar_lote|/v1/text-to-(?:speech|voice)")
 MARCA_AVISO = "<!-- editor-automatico:portao-de-credito -->"
 AVISO = (MARCA_AVISO + "\n"
          "> **No Editor Automático:** gerar imagem, vídeo, avatar ou voz que gasta crédito é feito "
